@@ -1,154 +1,10 @@
-# Evidence-Bound-Press-Conference-Revision-Skill
-An evidence-bound academic revision skill for **QUALITATIVE SOCIAL SCIENCE RESEARCH** aimed at **diagnosing and reducing defensive prose** without weakening scholarly caution. It surfaces contributions, trims redundant caveats and process narration, preserves claim ceilings, evidence status, scope conditions and rival explanations, and supports auditable, tracked manuscript revision.
-
-# 证据约束型“发布会式”质性论文修订 Skill
-这是一个面向质性社会科学研究的证据约束型学术论文修订 Skill，旨在识别并减少防御性写作，同时不削弱必要的学术审慎。
-它通过突出论文的核心贡献、压缩重复性限定与研究过程叙述，同时严格保留主张上限、证据状态、适用范围与边界条件以及竞争性解释，支持可审计、可追踪的论文修订流程。
-
-共创者：小红书 [@Lensback's Lab](https://www.xiaohongshu.com/user/profile/64507c470000000012036d99?xsec_token=ABWUzH9007eJF5TPbjU-CiIRMGLlT2G85vOMHwFWcYT2c%3D&xsec_source=pc_search) & [@鸣人学AI](https://www.xiaohongshu.com/user/profile/666940c40000000007005b9a?xsec_token=ABUufMPibMU6GhX3DJ_eOMbCagHIXF0DxRKmT1k5zeba0%3D&xsec_source=pc_search)
-Co-creator：RedNote [@Lensback's Lab](https://www.xiaohongshu.com/user/profile/64507c470000000012036d99?xsec_token=ABWUzH9007eJF5TPbjU-CiIRMGLlT2G85vOMHwFWcYT2c%3D&xsec_source=pc_search) & [@鸣人学AI](https://www.xiaohongshu.com/user/profile/666940c40000000007005b9a?xsec_token=ABUufMPibMU6GhX3DJ_eOMbCagHIXF0DxRKmT1k5zeba0%3D&xsec_source=pc_search)
-
-## 声明
-本项目目前主要用于**学术写作方法、Human–AI collaboration 和 evidence-bound revision workflow 的实验与测试**，不构成对任何论文质量、事实准确性、投稿结果或学术规范合规性的保证。
-
-本项目**不鼓励将 AI 自动生成或大规模改写的学术文本未经作者实质性审阅、核验和承担责任后直接用于投稿**。
-
-使用者应当：
-
-* 对论文中的事实、数据、引文、论证和最终文字承担完整责任；
-* 人工核验 AI 提出的所有实质性修改；
-* 不使用本工具虚构数据、文献、研究过程或研究发现；
-* 遵守所在学校、研究机构、资助机构及目标期刊关于生成式 AI 使用与披露的现行规定；
-* 在期刊要求披露 AI 使用时，按照其政策如实披露；
-* 对涉及未公开研究数据、访谈材料、个人信息或其他敏感材料的上传和处理保持谨慎。
-
-本项目的设计目标是**辅助作者进行受约束、可审计的论文修改，而不是替代作者完成学术写作或学术判断**。
-
-作者不应因为使用本 skill，而降低对证据核验、引用准确性、研究伦理和作者责任的要求。
-
-## Disclaimer
-
-This project is an experimental tool for exploring academic revision, human–AI collaboration, and evidence-bound writing workflows. It does not provide any guarantee regarding the quality, factual accuracy, publishability, or policy compliance of manuscripts processed with it.
-
-This project does **not** encourage authors to submit AI-generated or extensively AI-rewritten academic text without substantive human review, verification, and authorial responsibility.
-
-Users remain fully responsible for:
-
-* verifying all facts, data, citations, quotations, interpretations, and substantive claims;
-* reviewing and approving all AI-assisted revisions;
-* ensuring that no data, references, research procedures, or findings are fabricated or misrepresented;
-* complying with the current policies of their journals, institutions, funders, and professional bodies regarding the use and disclosure of generative AI;
-* disclosing AI assistance whenever required by the relevant journal or institutional policy; and
-* exercising appropriate care when handling unpublished research materials, interview data, personal information, confidential documents, or other sensitive content.
-
-The purpose of this project is to support **bounded, auditable, human-controlled academic revision**, not to replace scholarly judgment, authorship, or accountability.
-
-Use of this tool does not reduce the author's responsibility for evidentiary integrity, citation accuracy, research ethics, or the final submitted manuscript.
-
-
-`press-conference-revision-evidence-bound` 是一个面向【质性研究】学术论文修改的实验性skill，主要用于识别和减少论文中的防御性写作，使已经得到证据支持的研究贡献表达得更加直接、清晰。
-
-它关注的不是把论文写得更强势，而是：
-
-* 减少重复的免责声明、过度限定和预防性辩护；
-* 提前呈现论文真正有证据支持的核心贡献；
-* 保留必要的研究边界、证据状态和竞争性解释；
-* 防止修改过程中无意提高因果性、确定性、普遍性或创新性表述；
-* 对重要修改进行可追踪的 claim/evidence 检查。
-
-核心原则可以概括为：
-
-> **提高贡献的可见性，而不提高证据允许的 claim ceiling。**
-
----
-
-## 简单使用方法
-
-### 1. 准备论文
-
-建议提供完整论文，最好同时明确：
-
-* 论文最核心的贡献；
-* 当前最希望修改的章节；
-* 哪些内容允许修改；
-* 哪些概念、证据、引文或作者判断不能改变。
-
-如果已经有审稿意见、修改说明或项目专用 guardrails，也可以一并提供。
-
-### 2. 先进行诊断
-
-推荐先要求 agent 进行只读检查，而不是直接修改，例如：
-
-```text
-请使用 press-conference-revision-evidence-bound，
-对这篇论文进行 defensive writing audit。
-
-暂时不要修改正文。
-
-请识别可能存在的防御性写作，并区分：
-KEEP / TIGHTEN / REFRAME / RELOCATE / CUT / QUERY。
-
-特别检查修改是否可能改变 claim ceiling、
-evidence status、scope conditions 或 citation role。
-```
-
-### 3. 人工确认后再修改
-
-阅读诊断结果，决定哪些部分确实需要修改。
-
-随后可以要求：
-
-```text
-根据已经确认的 audit 结果修改论文。
-
-目标是提高核心贡献的可见性并减少不必要的防御性表达，
-但不得提高原有 claim ceiling。
-
-必须保留必要的证据边界、scope conditions、
-rival explanations、citation functions 和 source-status distinctions。
-
-修改完成后执行 regression check。
-```
-
-### 4. 检查最终结果
-
-不要只检查语言是否更加流畅，还应重点确认：
-
-* 原本有限度的判断是否被改成了更强的结论；
-* `suggest / indicate / may` 等证据状态是否被不当升级；
-* 个案结论是否被扩大为一般性结论；
-* 相关关系是否被写成因果关系；
-* 引文是否仍然支持修改后的命题；
-* 负面证据、例外和竞争性解释是否被错误删除。
-
-最终决定仍应由论文作者作出。
-
----
-
-## 关于自动扫描脚本
-
-仓库中的：
-
-```text
-scripts/scan_defensive_cues.py
-```
-
-只用于寻找可能需要检查的文本位置。
-
-它不是自动评分器，也不能判断某句话一定存在问题。
-
-例如 `may`、`however`、`limitation` 或 `cannot` 本身都不是需要删除的词。真正需要判断的是这些表达在具体上下文中承担什么功能。
-
-因此：
-
-> **自动化可以帮助发现候选项，但不能替代作者对证据和论证边界的判断。**
-
----
-
-
 # Evidence-Bound Press-Conference Revision
 
+[中文说明](README.zh-CN.md)
+
 **Contribution-forward academic revision without overclaiming.**
+
+Co-created on RedNote by [@Lensback's Lab](https://www.xiaohongshu.com/user/profile/64507c470000000012036d99) and [@Naruto AI](https://www.xiaohongshu.com/user/profile/666940c40000000007005b9a).
 
 <p align="center">
   <img src="assets/readme/hero.png" alt="Evidence-Bound Press-Conference Revision" width="900">
@@ -509,11 +365,14 @@ This makes the revision process inspectable rather than leaving integrity judgme
 
 ```text
 press-conference-revision-evidence-bound/
+├── README.md
+├── README.zh-CN.md
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
 ├── assets/
-│   └── defensive-writing-audit-template.csv
+│   ├── defensive-writing-audit-template.csv
+│   └── readme/
 ├── references/
 │   ├── triage-and-regression.md
 │   └── urban-geography-guardrails.md
@@ -554,6 +413,25 @@ bounded manuscript revision
 ```
 
 Users working with manuscripts that have tightly defined concepts, source hierarchies, or previously agreed author decisions can create comparable project-specific guardrail files.
+
+---
+
+## Installation
+
+Clone the repository into your Codex skills directory:
+
+```bash
+git clone https://github.com/lensback940701/Evidence-Bound-Press-Conference-Revision-Skill.git \
+  ~/.codex/skills/press-conference-revision-evidence-bound
+```
+
+On Windows, the usual destination is:
+
+```text
+%USERPROFILE%\.codex\skills\press-conference-revision-evidence-bound
+```
+
+Restart or refresh Codex after installation. Invoke the skill as `$press-conference-revision-evidence-bound`.
 
 ---
 
@@ -695,6 +573,22 @@ Regression-test the manuscript
 Or, more simply:
 
 > **Say clearly what the evidence supports. Keep exactly the caution needed to show what it does not.**
+
+---
+
+## Responsible use
+
+This project supports experimental, human-controlled academic revision. It does not guarantee manuscript quality, factual accuracy, publishability, or compliance with journal or institutional policy.
+
+Users remain responsible for:
+
+* verifying facts, data, citations, quotations, interpretations, and substantive claims;
+* reviewing and approving every AI-assisted revision;
+* ensuring that no data, sources, procedures, or findings are fabricated or misrepresented;
+* following current journal, institutional, funder, and professional rules for generative AI use and disclosure; and
+* protecting unpublished research materials, interview data, personal information, and confidential documents.
+
+The skill is designed to assist bounded, auditable revision—not to replace scholarly judgment, authorship, or accountability.
 
 ---
 

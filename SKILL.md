@@ -3,7 +3,7 @@ name: auv-paper-writing
 description: Draft, frame, audit, and revise AUV, marine robotics, and underwater navigation/SLAM papers with evidence-bound press-conference discipline, dual-version output, two-tier terminology control, and recursive self-improvement (RSI). Use for 0-to-1 drafting, dual-version abstract/introduction framing, surgical iterative editing, defensive-writing/repetition audits (`.tex`/`.md`/`.docx`), authorized revisions, and capturing writing lessons or domain terms. 适用于 AUV、海洋机器人与水下导航/测深 SLAM 论文撰写、改摘要、润色引言、去 AI 味、发布会式防御句诊断与术语口径统一。Never fabricate citations/data, exceed evidence ceilings, run new experiments, or resolve meaning-dependent queries silently.
 ---
 
-# AUV Paper Writing
+# auv-paper-writing
 
 Treat a paper as an evidence-bound academic press conference, not a work log or self-audit: lead with verified contributions, ensure every sentence adds new information, and keep every scientific boundary intact.
 

@@ -1,115 +1,64 @@
 ---
-name: press-conference-revision-evidence-bound
-description: Diagnose and revise defensive academic writing while preserving claim ceilings, evidence status, scope conditions, rival explanations, and conceptual hierarchy. Use for a whole-manuscript batch audit or a tightly authorized, tracked-change revision when an academic paper hides its contribution beneath self-defence, repeated caveats, process narration, or unnecessary comparisons; especially when a qualitative, historical, or mixed-method manuscript must become contribution-forward without becoming promotional or overclaimed. Do not use for first drafting, new research, citation repair, evidence admission, grammar-only polishing, or making claims sound stronger than the evidence permits.
+name: auv-paper-writing
+description: Draft, frame, audit, and revise AUV, marine robotics, and underwater navigation/SLAM papers with evidence-bound press-conference discipline, dual-version output, two-tier terminology control, and recursive self-improvement (RSI). Use for 0-to-1 drafting, dual-version abstract/introduction framing, surgical iterative editing, defensive-writing/repetition audits (`.tex`/`.md`/`.docx`), authorized revisions, and capturing writing lessons or domain terms. 适用于 AUV、海洋机器人与水下导航/测深 SLAM 论文撰写、改摘要、润色引言、去 AI 味、发布会式防御句诊断与术语口径统一。Never fabricate citations/data, exceed evidence ceilings, run new experiments, or resolve meaning-dependent queries silently.
 ---
 
-# Evidence-Bound Press-Conference Revision
+# AUV Paper Writing
 
-Treat a paper as a clear academic presentation of its best supported contribution, not as a work log or a self-audit. Reframe defensiveness; never remove the information that lets readers judge what the evidence supports.
+Treat a paper as an evidence-bound academic press conference, not a work log or self-audit: lead with verified contributions, ensure every sentence adds new information, and keep every scientific boundary intact.
 
-## Non-negotiable distinction
+## Principles & Precedence
 
-Do not treat a cue word as a verdict. The target is **rhetorical defensiveness**, not scholarly caution.
+- **Evidence-bound**: Cut self-defence, process logs, and AI boilerplate; keep real scope limits, evidence-status distinctions, rivals, and experimental conditions.
+- **Zero redundancy**: Every sentence adds new information; repeated ideas signal a structural breakpoint.
+- **Anti-mechanization**: Principles guide judgment rather than acting as rigid checklists.
+- **Authority order**: Content & terminology follow `manuscript evidence & author decisions` > `project CONTEXT.md` > `primary subfield literature` > `target journal (IEEE/Elsevier)` > `this skill`; hard formatting, citation style, and AI-disclosure rules always defer to `target journal`.
 
-- Cut, compress, or reframe self-deprecation, anticipatory answers to objections the manuscript has not invited, redundant hedge stacks, process-log narration, and negative judgments broader than the evidence.
-- Keep or relocate a real scope condition, source-status distinction, rival explanation, contradiction, negative finding, ethical caveat, or method limitation whenever it changes how the claim must be read.
-- When uncertain, retain the wording and register a query. Do not convert possible to certain, report to observation, authorization to delivery, sequence to mechanism, or a bounded case result to a general law.
+## Mode A — Drafting, Dual-Version & Surgical Editing
 
-Read `references/triage-and-regression.md` before classifying candidates. For the Dalian *Urban Geography* manuscript, also read `references/urban-geography-guardrails.md` before any diagnosis or revision.
+Load `references/press-conference-and-prose.md`, `references/auv-robotics-guardrails.md`, and project `CONTEXT.md`.
 
-## Required inputs and authority order
+1. **Context first**: Read project-root `CONTEXT.md`; if absent, offer the starter template in `references/terminology-and-context-protocol.md`, falling back to subfield literature and built-in glossaries.
+2. **Outline top-down**: State the section question, then plan each paragraph: **catches / adds new / hands off**. Cover each topic once; reuse prior conclusions as compact premises.
+3. **Dual-version output** (default when drafting or restructuring abstract, scientific problem, introduction spine, or contributions; use single-version minimal diff during surgical local iteration):
+   - **Version 1 (Plain-Direct)**: Established subfield terms only, zero coined labels; follow `background & practice → engineering failure → objective structural contradiction → method → quantified results`. **Hard gate: if Version 1 fails to stand alone, do not write Version 2.**
+   - **Version 2 (Framed-Narrative)**: Lock Version 1's logic, ceiling, scope, and numbers; elevate narrative coherence toward the chosen angle without shifting concepts or inflating claims.
+4. **Surgical iteration**: Diff the author's manual edits word by word first. For local fixes, make minimal surgical edits only; never overturn an approved reasoning skeleton or restore deleted filler.
+5. **Pre-delivery**: Run the 3-step self-check (`references/triage-and-regression.md`) and verify zero prohibited AI prose.
 
-Collect the smallest current set of materials needed for the task:
+## Mode B — Press-Conference Audit & Authorized Revision
 
-1. the latest clean manuscript and, for a revision pass, its tracked baseline;
-2. the current manuscript lock and any later author-authorized departure from it;
-3. current author decisions and unresolved queries;
-4. target-journal guidance and any supplied corpus/style calibration;
-5. the source principles and prior audit/return records, as context rather than evidence.
+Load `references/triage-and-regression.md`, `references/auv-robotics-guardrails.md`, and `references/press-conference-and-prose.md`.
 
-Apply this order: manuscript evidence and active author decisions → lock and claim ceiling → verified journal guidance → corpus-level rhetorical calibration → this skill. Do not use a corpus as a phrase bank or let a style preference override a source status.
+- **Phase 0 (Contract)**: Record `core contribution`, `hierarchy`, `claim ceiling`, `load-bearing cautions` (scope, sim/replay/sea-trial status, sensor/GT limits, trade-offs), `edit authority`, and `live queries`. Stop after Phase 1 if unclear.
+- **Phase 1 (Read-Only)**: Read the manuscript without editing. Optionally run `python scripts/scan_defensive_cues.py <input_path> --out <csv_path>` (`.tex`/`.md`/`.docx`) for a **10-column lexical pre-screen only** (`REVIEW_REQUIRED`; covers `D1–D4`, `D6`, AI clichés, and drifted terms, not structural `D5/D7/D8` or `K1–K4`). After holistic reading, synthesize verified findings and structural issues into the **15-column** `assets/defensive-writing-audit-template.csv` (`D1–D8 / K1–K4`, `A–E`; mark valid cautions `KEEP`; never copy raw scanner rows verbatim). Dispositions: `KEEP`, `TIGHTEN`, `REFRAME`, `RELOCATE`, `CUT` (rhetoric only), `QUERY`.
+- **Author Authority Gate**: Deliver contract, candidate register (`KEEP` visible), concentration map, and `QUERY` list. Do not edit prose until authorized and live queries are resolved.
+- **Phase 2 (Authorized)**: Revise by pattern group and section role (abstract/intro/discussion/conclusion first); keep one standing contribution sentence per major section; apply **3-question test**, **`A–E` breakpoint repair**, and **3-step self-check**; route meaning/term/citation/number/limitation edits to `QUERY`.
+- **Phase 3 (Regression)**: Independently read the revised draft and run all 8 regression checks in `references/triage-and-regression.md`. Never use scanner hit counts as a quality metric.
 
-## Phase 0 — create a contribution-and-scope contract
+## Mode C — RSI & Terminology Governance
 
-Before scanning, write a compact contract. Do not edit until it is complete.
+Trigger on user corrections, AI-tone flags, term clarifications, or "update to skill". Deduplicate/merge before writing, isolating three layers:
+- **Cross-paper lessons** → `references/evolution-log.md`.
+- **Generic AUV/SLAM or cognitive terms** → `references/terminology-auv-slam.md` or `references/terminology-cognitive-mapping.md` (7-field template).
+- **Single-paper private terms, symbols, method names, `_Avoid_`, numbers** → project `CONTEXT.md` **only** (never this public skill).
 
-| field | required content |
+## References (Load On Demand)
+
+| File | Scope |
 | --- | --- |
-| core contribution | One evidence-bound sentence naming the primary analytical move and payoff. |
-| contribution hierarchy | Primary concept; supporting lens; bounded empirical contribution; portable payoff, if any. |
-| claim ceiling | The strongest permissible formulation already supported by the manuscript and its evidence. |
-| load-bearing cautions | Scope, source-status, method, rival, contradiction, and ethics statements that must survive. |
-| edit authority | Sections/paragraphs authorized, locked items, tracking requirements, and prohibited changes. |
-| live queries | Meaning-dependent choices that must not be silently resolved. |
+| `references/press-conference-and-prose.md` | 12 press-conference rules, 7-step fallback, 6 defensive-writing rules, zero-redundancy, 4-beat rhythm, AI bans, citation honesty. |
+| `references/auv-robotics-guardrails.md` | 7-boundary evidence firewall, term-layer/subject isolation, true-target rules, dual-version gate, 6 empirical checks. |
+| `references/triage-and-regression.md` | `D1–D8 / K1–K4`, 3-question test, `A–E` repetition repair, 3-step self-check, 8-check regression. |
+| `references/terminology-auv-slam.md` | Bathymetric SLAM, underwater navigation, sensor/metric terms, strict scope of "observation", English patterns. |
+| `references/terminology-cognitive-mapping.md` | Memory/continual-learning/RSI, cognitive mapping terms, confusion pairs, vague-word calibration. |
+| `references/terminology-and-context-protocol.md` | Term precedence, literature-first check, 4-question test, 7-field template, `CONTEXT.md` starter template. |
+| `references/evolution-log.md` | RSI routing, anti-bloat rules, entry schema, cross-paper lessons. |
 
-If the hierarchy, evidence ceiling, or editing authority is unclear, stop after the diagnostic register and request a decision.
+## Deliverables & Stop Rules
 
-## Phase 1 — batch diagnostic (read-only)
+- **Mode A**: Outline (if drafting), dual-version output (or minimal surgical diff), assumption notes.
+- **Mode B**: Contract, candidate register (`KEEP` visible), concentration map, `QUERY` list; after authorization, clean/tracked outputs, grouped summary, regression report.
+- **Mode C**: Layer decision, updated file, deduplication note.
 
-Read the whole manuscript once for section roles and the contribution contract. Then make a candidate register; do not revise prose in this phase.
-
-1. Optionally run `scripts/scan_defensive_cues.py` on the clean DOCX to create a **candidate list only**. Inspect every result in context; the script makes no rhetorical or evidentiary decision.
-2. Review every prose-bearing paragraph, including title, abstract, introductions, discussion, conclusion, captions, notes, and references only where they affect visible prose.
-3. Classify each candidate using the taxonomy in `references/triage-and-regression.md`.
-4. Record the candidate in a copy of `assets/defensive-writing-audit-template.csv` or an equivalent table. Include its evidentiary function, source-status tag, contribution relation, and provisional disposition.
-5. Mark non-defensive but load-bearing language as `KEEP`; this makes the integrity decision auditable rather than invisible.
-
-Allowed dispositions are `KEEP`, `TIGHTEN`, `REFRAME`, `RELOCATE`, `CUT`, and `QUERY`. A `CUT` must remove rhetoric only, never a factual proposition, citation function, evidence status, rival, or scope limit.
-
-## Phase 2 — concentrated revision (only with authority)
-
-Revise by pattern group and section role, not by a blind word hunt. Use tracked changes when the manuscript is under review.
-
-1. Start with the abstract, introduction, discussion, and conclusion: make the problem, gap, distinctive analytical move, evidence-bound finding, and payoff legible before qualifications appear.
-2. In theory and methods, replace self-defence with precise positioning, but keep definitions, scope, evidence-status distinctions, and analytical rivals.
-3. In empirical sections, retain contradictions, delay, non-adoption, reversal, and negative findings when they are the data or explain the mechanism. Remove only authorial apology or unnecessary rehearsal of a limitation.
-4. Keep a contribution sentence standing in each major section. A later qualifier may narrow it; it may not erase it or turn the paragraph into a response to a hypothetical reviewer.
-5. For every changed sentence, run the three-part preservation test: (a) same or narrower claim, (b) same source-status distinction, and (c) same citation/quotation role.
-6. Route a change to `QUERY` if it would alter research questions, terminology, hierarchy, evidence, citation role, table/figure text, paragraph order, or a real methodological limitation.
-
-Never solve a mismatch by adding evidence, strengthening a causal verb, or extending a case-specific statement into a general claim.
-
-## Phase 3 — whole-manuscript regression
-
-Read the revised manuscript independently of the change list. Use the regression protocol in `references/triage-and-regression.md`.
-
-Verify all of the following:
-
-- contribution hierarchy is stable from title and abstract through conclusion;
-- a new general-first opening is aligned with the body, or the mismatch is explicitly left as a query;
-- every changed claim stays within the original evidence ceiling;
-- plan, authorization, reported work, observation, outcome, interpretation, and causal inference remain distinct;
-- terminology is consistent without flattening meaningful distinctions;
-- citations, quotations, dates, numbers, captions, footnotes, figure/table cross-references, and paragraph boundaries remain protected;
-- no automatic global replacement has elevated a secondary lens or introduced a prohibited keyword;
-- the clean file has accepted changes only and the tracked file exposes every text change.
-
-Use a global terminology scan only to locate candidates. Never replace a concept merely because it is frequent.
-
-## Dalian Urban Geography special gate
-
-When the target is the Dalian heritage-metabolism manuscript, apply the project guardrails before Phase 1 and again before delivery. In particular:
-
-- keep heritage metabolism primary and operation-centred;
-- keep rescaling supporting, rival-open, and conditional on a documented capacity-to-operation relation;
-- do not promote governance/governing into a master concept or weaken source-specific terms by global substitution;
-- preserve overlapping configurations, contradiction, lag, decoupling, reversal, and recombination as analytic findings rather than defensive residue;
-- treat the recent general-first abstract/introduction reframe as a cross-section consistency question, not permission to rewrite the body without explicit authority.
-
-## Deliverables and stop rules
-
-For a diagnostic pass, return:
-
-- the contribution-and-scope contract;
-- the candidate register with `KEEP` decisions visible;
-- a section-level concentration map and an exception/query register;
-- a bounded revision recommendation, including which changes require author authority.
-
-For an authorized revision pass, additionally return:
-
-- tracked and clean manuscript copies;
-- a change summary organized by pattern group;
-- a claim/evidence regression report;
-- a list of deliberate non-edits and unresolved author decisions.
-
-Stop after the requested diagnostic or authorized revision pass. Do not submit, conduct new research, change citations, silently resolve a meaning-dependent query, or turn the paper into promotional prose.
+Stop after the requested pass. Never fabricate citations/data, exceed evidence ceilings, or resolve `QUERY` silently.

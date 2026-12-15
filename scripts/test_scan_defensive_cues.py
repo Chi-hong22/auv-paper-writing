@@ -1,0 +1,264 @@
+import csv
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+import zipfile
+
+from scan_defensive_cues import scan_file
+
+
+class ScanDefensiveCuesTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        return path
+
+    def test_tex_em_dash_in_prose_only(self):
+        path = self.write(
+            "paper.tex",
+            r"""The estimate---under this assumption---converges.
+
+The interval is 10--20; these are four----and five-----hyphens.
+
+\begin{align*}
+a --- b
+\end{align*}
+\begin{verbatim}
+code --- sample
+\end{verbatim}
+\begin{math}a --- b\end{math}
+\[a --- b\]
+$$a --- b$$
+The inline terms are $a --- b$ and \(c --- d\).
+
+\cite{a---b}\label{c---d} The bound---under these conditions---holds.
+""",
+        )
+        rows = scan_file(path)
+        self.assertEqual(
+            [(row["location_id"], row["pattern_code"], row["cue_or_trigger"]) for row in rows],
+            [("L001", "AI_prohibited_rhetoric", "---")] * 2
+            + [("L016", "AI_prohibited_rhetoric", "---")] * 2,
+        )
+
+    def test_tex_ignores_command_arguments_but_keeps_link_text(self):
+        excluded = (
+            r"\cite[unfortunately][see {possibly}---]{pivotal---ref}",
+            r"\citep[unfortunately]{pivotal---ref}",
+            r"\citet[unfortunately]{pivotal---ref}",
+            r"\ref{unfortunately---ref}",
+            r"\eqref{unfortunately---ref}",
+            r"\autoref{unfortunately---ref}",
+            r"\label{unfortunately---ref}",
+            r"\url{https://example.org/pivotal---ref}",
+            r"\url{https://example.org/pivotal---ref%20name}",
+        )
+        for command in excluded:
+            with self.subTest(command=command):
+                path = self.write("paper.tex", f"{command} Evidence is available.")
+                self.assertEqual(scan_file(path), [])
+
+        link = r"\href{https://example.org/{pivotal---ref}%20name}{unfortunately, the bound changed}"
+        rows = scan_file(self.write("paper.tex", link + " % unfortunately---commented out"))
+        self.assertEqual([row["cue_or_trigger"] for row in rows], ["unfortunately"])
+        self.assertEqual(rows[0]["candidate_text"], link)
+        path = self.write("paper.tex", "\\citep[unfortunately\n---]{pivotal---ref}")
+        self.assertEqual(scan_file(path), [])
+
+    def test_tex_inputs_and_includes_follow_section_and_resolve_paths(self):
+        path = self.write(
+            "main.tex",
+            r"""\documentclass{article}
+\begin{document}
+\section{Introduction}
+Unfortunately, this is the main text.
+\input{sections/intro}
+Unfortunately, this text follows the child.
+\input{./sections/intro.tex}
+% \input{commented}
+\input{missing}
+Unfortunately, scanning continues after the missing file.
+\end{document}
+""",
+        )
+        self.write(
+            "sections/intro.tex",
+            r"""Unfortunately, this text inherits the main heading.
+\include{methods}
+\include{shared/more.tex}
+Unfortunately, this text follows the nested child.
+""",
+        )
+        self.write(
+            "sections/methods.tex",
+            r"""\subsection{Methods}
+Unfortunately, this is the local child.
+\input{../main}
+""",
+        )
+        self.write("methods.tex", r"\section{This fallback should remain unused}")
+        self.write("shared/more.tex", "Unfortunately, this is the root-relative child.")
+        self.write("commented.tex", "Unfortunately, this is commented out.")
+        stderr = StringIO()
+        with redirect_stderr(stderr):
+            rows = scan_file(path)
+        self.assertEqual(
+            [(row["location_id"], row["section"]) for row in rows],
+            [
+                ("L004", "section: Introduction"),
+                ("sections/intro.tex:L001", "section: Introduction"),
+                ("sections/methods.tex:L002", "subsection: Methods"),
+                ("shared/more.tex:L001", "subsection: Methods"),
+                ("sections/intro.tex:L004", "subsection: Methods"),
+                ("L006", "subsection: Methods"),
+                ("L010", "subsection: Methods"),
+            ],
+        )
+        warnings = stderr.getvalue().splitlines()
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("missing", warnings[0])
+
+    def test_markdown_dashes_and_inline_math(self):
+        path = self.write(
+            "paper.md",
+            r"""# Results
+| Metric | Value |
+| --- | :--- |
+| Error | 3 |
+--- | :---:
+| --- | :- |
+
+---
+
+> ---
+
+The inline formula is $a \approx b$ or $a --- b$.
+
+水深变化——见图 2。
+""",
+        )
+        self.assertEqual(
+            [(row["location_id"], row["cue_or_trigger"]) for row in scan_file(path)],
+            [("L014", "——")],
+        )
+
+    def test_docx_title_text_updates_section_and_deletions_are_ignored(self):
+        path = self.root / "paper.docx"
+        word_ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr(
+                "[Content_Types].xml",
+                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                '<Override PartName="/word/document.xml" '
+                'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+                "</Types>",
+            )
+            archive.writestr(
+                "_rels/.rels",
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Target="word/document.xml" '
+                'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"/>'
+                "</Relationships>",
+            )
+            archive.writestr(
+                "word/document.xml",
+                f"""<w:document xmlns:w="{word_ns}"><w:body>
+                <w:p><w:pPr><w:pStyle w:val="BodyText"/></w:pPr>
+                    <w:r><w:t>Unfortunately, the introduction changed.</w:t></w:r></w:p>
+                <w:p><w:pPr><w:pStyle w:val="hEaDiNg1"/></w:pPr>
+                    <w:r><w:t>Field</w:t><w:tab/><w:t>results</w:t></w:r>
+                    <w:del w:id="1" w:author="Reviewer"><w:r><w:delText> Obsolete</w:delText></w:r></w:del></w:p>
+                <w:p><w:r><w:t>Unfortunately, the bound changed.</w:t></w:r>
+                    <w:del w:id="2" w:author="Reviewer"><w:r><w:t> pivotal</w:t></w:r></w:del></w:p>
+                <w:p><w:pPr><w:pStyle w:val="TitleAppendix"/></w:pPr>
+                    <w:r><w:t>Appendix</w:t></w:r></w:p>
+                <w:p><w:r><w:t>Unfortunately, the appendix changed.</w:t></w:r></w:p>
+                <w:p><w:pPr><w:pStyle w:val="自定义标题2"/></w:pPr>
+                    <w:r><w:t>补充实验</w:t></w:r></w:p>
+                <w:p><w:r><w:t>遗憾的是，误差增大。</w:t></w:r></w:p>
+                </w:body></w:document>""",
+            )
+        rows = scan_file(path)
+        self.assertEqual(
+            [(row["location_id"], row["section"]) for row in rows],
+            [("P001", "BodyText"), ("P003", "Field results"), ("P005", "Appendix"), ("P007", "补充实验")],
+        )
+        self.assertEqual(rows[1]["candidate_text"], "Unfortunately, the bound changed.")
+
+    def test_self_deprecation_requires_own_subject_for_failure(self):
+        path = self.write(
+            "paper.md",
+            "GICP SLAM was unable to converge.\n\nBoW fails to relocalize.\n\n"
+            "Our method fails to converge.\n\nThe proposed system remains unable to converge.\n\n"
+            "We were unable to converge.\n\nWe failed to converge.\n\n遗憾的是，误差增大。\n",
+        )
+        self.assertEqual(
+            [(row["location_id"], row["pattern_code"]) for row in scan_file(path)],
+            [(f"L{line:03d}", "D1_self_deprecation") for line in (5, 7, 9, 11, 13)],
+        )
+
+    def test_may_dates_are_not_hedges(self):
+        path = self.write(
+            "paper.md",
+            "4 May 2026; 25 May 2026.\n\nMay 2026; May 14, 2026.\n\n"
+            "May 2026; the system could converge.\n\n"
+            "The system could converge in May 2026.\n\n"
+            "The system in Table 4 may converge, potentially with fewer iterations.\n",
+        )
+        self.assertEqual(
+            [(row["location_id"], row["pattern_code"]) for row in scan_file(path)],
+            [("L009", "D3_hedge_cluster")],
+        )
+
+    def test_work_log_requires_trial_language(self):
+        path = self.write(
+            "paper.md",
+            "We first query the index.\n\nThe pose was initially estimated from dead reckoning.\n\n"
+            "We first tried the baseline.\n\nWe initially explored a different method.\n\n"
+            "We then tried another approach.\n\n随后尝试了另一种方法。\n",
+        )
+        self.assertEqual(
+            [(row["location_id"], row["pattern_code"]) for row in scan_file(path)],
+            [(f"L{line:03d}", "D4_work_log") for line in (5, 7, 9, 11)],
+        )
+
+    def test_cli_csv_header_and_disposition(self):
+        path = self.write("paper.md", "# Results\nUnfortunately, the bound changed.\n")
+        out = self.root / "audit.csv"
+        script = Path(__file__).with_name("scan_defensive_cues.py")
+        result = subprocess.run(
+            [sys.executable, str(script), str(path), "--out", str(out)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with out.open(encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            self.assertEqual(
+                reader.fieldnames,
+                [
+                    "issue_id", "location_id", "section", "reference_like", "pattern_code",
+                    "cue_or_trigger", "candidate_text", "provisional_disposition",
+                    "integrity_note", "reviewer_decision",
+                ],
+            )
+            rows = list(reader)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["section"], "# Results")
+        self.assertEqual(rows[0]["cue_or_trigger"], "Unfortunately")
+        self.assertEqual(rows[0]["provisional_disposition"], "REVIEW_REQUIRED")
+
+
+if __name__ == "__main__":
+    unittest.main()

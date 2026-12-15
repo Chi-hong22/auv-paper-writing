@@ -1,59 +1,72 @@
-# Triage and regression reference
+# 分级诊断、重复断点修复与全稿回归参考
 
-Use this reference before applying the evidence-bound press-conference revision skill. A lexical cue is a prompt for contextual reading, never a decision.
+词法线索或脚本命中仅作上下文提示，绝非自动裁决。目标是清除**修辞性防御与无信息重复**，同时守住学术严谨性与证据边界。
 
-## Candidate taxonomy
+---
 
-| code | candidate pattern | usual action | do not remove when |
+## 一、防御句与承重限定分级表（`D1–D8 / K1–K4`）
+
+| 代码 | 模式 | 中英线索（仅提示） | 常规处置 | 不得删除例外 |
+| --- | --- | --- | --- | --- |
+| `D1` | 自我削弱/道歉 | `遗憾的是`、`仅仅`、`效果有限`；`unfortunately`、`merely` | `CUT`/`REFRAME` | 陈述影响判读的真实边界 |
+| `D2` | 预防性辩护 | `本文并不声称`、`这并不意味着`；`we do not claim` | `CUT`/`TIGHTEN`/`RELOCATE` | 唯一能阻明显误读的句子 |
+| `D3` | 叠加模糊限定 | `可能在一定程度上初步表明`；`may perhaps partially` | `TIGHTEN` 为单一真实限定 | 各限定对应不同来源/工况层 |
+| `D4` | 工作日志叙述 | `我们先尝试…后来发现…`；`we first tried...` | `REFRAME` 为问题-缺口-解法-证据 | 演进/消融本身即实证证据 |
+| `D5` | 被埋没贡献 | 段首被背景/限定压住，核心解法藏在段尾 | `REFRAME`/`RELOCATE` | 前置限定为理解命题前提 |
+| `D6` | 不必要认输 | `本文弱于`、`未能超过`；`does not outperform` | `TIGHTEN`/`REFRAME`/`CUT` | 体现精度-算力等实质权衡 |
+| `D7` | 超范围自贬 | 单一平坦海域退化写成“存在严重不足” | `TIGHTEN` 至实证范围 | 经验证的系统性方法边界 |
+| `D8` | 错放的限定 | 总体局限塞入摘要、贡献句或引言主线 | `RELOCATE` 至 Method/Limitations | 移走会脱离所修饰局部数据 |
+| `K1` | 工况适用边界 | 水深、地形起伏、传感器配置、离线/在线前提 | `KEEP`（合适处陈述一次） | 删除会扩大结论适用范围 |
+| `K2` | 证据状态区分 | 仿真/回放/海试；候选/验证回环；当前观测/历史数据 | `KEEP` | 区分置信度与物理对象 |
+| `K3` | 竞争解释/权衡 | 平坦海底配准退化、时延-精度权衡、重访延迟 | `KEEP` | 本身为发现、机理或权衡 |
+| `K4` | 复现与基准限 | 真值误差量级、标定前提、硬件算力说明 | `KEEP` | 诚实评估实验所必需 |
+
+---
+
+## 二、三问测试与必要限定位置
+
+- **三问测试**（拟改动必书面核验，任一问存疑标 `QUERY`）：① 承担什么功能（自辩/证据/范围/机理/权衡）？② 删改后消失什么实质命题或边界？③ 替换后是否守住证据上限（未拔高确定性、因果、普适性或实时部署度）？
+- **限定归位**：证据状态紧贴对应主张；系统边界在 Method/Setup/Limitations 精确写一次，不在结果段反复道歉；权衡紧贴对应分析；段落以正向论断起头，紧接精确边界。
+
+---
+
+## 三、`A–E` 重复断点修复与三步自查
+
+> **核心原则**：**重复是逻辑断裂的信号。观点提出后若后文顺着往下推就无需再说；只有中途插进别的内容，回来时才不得不重讲。不要只删句子，要先找断点。**
+
+| 类 | 重复类型 | 表现（AUV/SLAM） | 改法 |
 | --- | --- | --- | --- |
-| D1 | Self-deprecation or apology | CUT or REFRAME | it states a specific material limitation readers need to interpret a result. |
-| D2 | Anticipatory defence against an uninvited objection | CUT, TIGHTEN, or RELOCATE | it is the only sentence preventing a demonstrable over-reading. |
-| D3 | Stacked hedge | TIGHTEN to the one hedge that carries the real epistemic limit | multiple hedges mark distinct source, scope, and causal limits. |
-| D4 | Work-log narration or failed-attempt chronology | REFRAME as problem, gap, solution, and evidence | the sequence itself is causal evidence or part of the empirical account. |
-| D5 | Buried contribution | REFRAME or RELOCATE | the surrounding qualification is a required claim boundary. |
-| D6 | Unnecessary comparison or volunteered loss | NARROW, REFRAME, or CUT | comparison names the relevant rival explanation or a substantive trade-off. |
-| D7 | Broad negative self-judgment | TIGHTEN to its demonstrated scope | the limitation is a documented finding or method boundary. |
-| D8 | Caveat in the wrong rhetorical position | RELOCATE | moving it detaches it from the evidence it qualifies. |
-| K1 | Scope condition | KEEP or state once precisely | deleting it broadens the claim. |
-| K2 | Source-status distinction | KEEP | it separates plan, authorization, report, observation, outcome, or inference. |
-| K3 | Rival, contradiction, delay, reversal, or non-adoption | KEEP | it is data, mechanism, or a live alternative explanation. |
-| K4 | Ethical, provenance, reproducibility, or method limitation | KEEP | it is needed for honest interpretation. |
+| `A` | **允许重复** | 开头总述、正文展开，或更进一步的段末/文末点题 | **保留**（确保点题有推进） |
+| `B` | **断了重讲** | 讲回环校验中途插传感器细节，回来被迫重讲目的 | **找断点**，绕路内容后移/归位/删去 |
+| `C` | **一题两讲** | 跨段两处重证“单对子地图有效重叠不足” | **合并一处讲完**，另一处删或短指代接上 |
+| `D` | **回指过长** | 本可用“这一/这种 + 中心词”（`this/these + head noun`），却重抄上句 | **压成短指代**，只写新增一层 |
+| `E` | **换词漂移** | 为避重在“局部子地图 / 地形块 / 栅格片”间换词 | **统一改回原术语** |
 
-## Three question test
+- **6 条硬约束**：① 不新增未核实事实/数据/引用、不改结论强度；② 术语首现全称后用同一中心词简称、不换近义词；③ 删前确认信息在别处已交代；④ 能改半句不改整句、不跳步；⑤ 概念对照、定义、假设及新段首句保留全称（不跨段用“这一……”）；⑥ 修完只读每段首末句查故事线。
+- **成稿三步自查**：① 逐句问“删掉这句读者少知道了什么？”答不上就删；② 只读每段首末句，标出接不上的两段并重整；③ 追踪要点出现频次，逐次判为展开、推进点题或无效重讲。
 
-For every candidate, answer in writing:
+---
 
-1. **What function does this wording serve?** Identify rhetorical self-defence, evidence status, scope, method, rival explanation, empirical finding, or more than one.
-2. **What would disappear if it were removed?** Name the lost proposition or boundary, not merely a change in tone.
-3. **Does the replacement preserve the ceiling?** Confirm that it does not increase certainty, causality, novelty, generality, representativeness, or portability.
+## 四、8 维工科全稿回归协议
 
-If Questions 1–3 cannot be answered confidently, use `QUERY`.
+修订后脱离改动列表独立通读全稿核验：
 
-## Correct placement of necessary caution
-
-Keep the caution, but place it where it does its analytical work.
-
-- Keep a source-status distinction next to the source-dependent claim.
-- State a general method or scope boundary once in the relevant methods, framework, or discussion location; do not repeat it as an apology in every empirical paragraph.
-- Keep a rival explanation next to the inference it qualifies.
-- Lead a paragraph with the supported proposition when possible, then place the limit immediately after it rather than replacing the proposition with the limit.
-
-## Regression protocol
-
-Run all checks after each revision batch and again after the full pass.
-
-| check | test | failure response |
+| 维度 | 核验要点 | 未通过处置 |
 | --- | --- | --- |
-| Claim delta | The new verb and modifier do not exceed the original supported claim. | Revert or query. |
-| Evidence status | Plan, authorization, report, observation, outcome, interpretation, and causation remain separate. | Restore the distinction. |
-| Citation role | A citation, quotation, date, number, and source-specific wording keep their original support role. | Revert or route to evidence review. |
-| Scope | The case, time, population, and comparison boundary remain visible where needed. | Restore or relocate the boundary. |
-| Hierarchy | The primary contribution remains primary and secondary lenses remain conditional. | Recast without adding concepts. |
-| Section role | Abstract, introduction, framework, evidence, discussion, and conclusion make complementary rather than duplicative moves. | Flag for authorized consistency revision. |
-| Voice | The prose is direct and readable without sounding promotional, formulaic, or copied from a comparator. | Tighten locally. |
+| **Claim delta** | 新动词/修饰语不超原证据上限 | 回退或 `QUERY` |
+| **Evidence status** | 仿真/回放/海试、设计/实测、候选/验证回环、当前观测/历史数据分离 | 恢复准确口径 |
+| **Formula & symbols** | 符号唯一定义；标量/向量/矩阵字体与上下标说明一致 | 对照 `CONTEXT.md` 统一或 `QUERY` |
+| **Units & frames** | ENU/NED、FRD/FLU、深度/高程正负号与 SI 单位一致 | 核查图示与正文统一 |
+| **Parameters & numbers** | 摘要、正文、表格、图注中的航程、误差、提升比与传感器参数一致 | 以原始结果校正或 `QUERY` |
+| **Figures/tables/citations** | `Fig./Table/Section/Eq.` 编号有效；图注表题与正文一致；引用角色未损 | 回退或交作者核验 |
+| **Scope & hierarchy** | 工况边界可见；主次贡献层级从标题、摘要到结论一致 | 局部重述不加新概念 |
+| **Terminology & voice** | 对照 `CONTEXT.md` 与术语库无漂移、无禁用 AI 套话，简洁自然 | 局部收紧措辞 |
 
-## Candidate-register interpretation
+---
 
-Use `KEEP` as a positive audit result. A high number of retained cautions is not a failed press-conference revision; it may show that the manuscript has disciplined evidence writing. Assess the concentration of D1–D8 patterns, not the raw number of cue words.
+## 五、审计解读
 
-Do not use raw counts as an edit quota or a proof of improvement.
+- **`KEEP` 是正向成果**：保留多往往说明原稿证据纪律扎实。
+- **看结构集中度**：关注 `D1–D8` 与 `B–E` 集中的章节，而非单线索词裸频次。
+- **禁以命中数衡质量**：`scripts/scan_defensive_cues.py` 仅生成可正则预筛的词法候选（`D1–D4`、`D6`、禁用 AI 套话与漂移词），绝不可把命中数下降当成编辑配额或质量证明。
+- **结构类须人工通读**：`D5`（被埋没贡献）、`D7`（超范围自贬）、`D8`（错放限定）以及 `K1–K4`（承重限定）无法由正则准确捕获，必须在通读全文上下文后综合录入 15 列正式审计模板（`assets/defensive-writing-audit-template.csv`），不可直接拿脚本输出的 10 列初筛表替代正式审计表。

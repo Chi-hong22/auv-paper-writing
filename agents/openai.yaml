@@ -1,4 +1,4 @@
 interface:
-  display_name: "Evidence-Bound Press Revision"
-  short_description: "Contribution-forward editing without overclaiming"
-  default_prompt: "Use $press-conference-revision-evidence-bound to batch-audit this manuscript for defensive writing while preserving all evidence limits."
+  display_name: "AUV Paper Writing"
+  short_description: "Evidence-bound drafting, press-conference revision, terminology control, and RSI for AUV and underwater SLAM papers"
+  default_prompt: "Use $auv-paper-writing to draft, dual-version frame, or batch-audit this AUV / underwater navigation manuscript while preserving all evidence ceilings and terminology rules."

@@ -38,7 +38,7 @@ _Avoid_: 单图、原始单帧观测、跨测线全局拼接图。
 **<CoreUnit>**: <数据构成、更新时机、物理范围与突破的维度限制；首现必定义>。
 _Avoid_: 内部过渡标签、经典算法专名混用、尺度词撞车。
 
-**回环三阶段**：`loop closure candidate`（初筛候选）→ `candidate relative-pose measurement`（配准待校验）→ `loop closure constraint`（校验入图约束）；禁跨阶段混称。
+**回环三阶段**：`loop closure candidate`（初筛候选）→ `candidate relative-pose measurement`（配准待校验）→ `loop closure constraint`（校验后纳入位姿图的约束）；禁跨阶段混称。
 **口径红线**：`观测`仅指当前实时传感输入，历史称`历史测深数据/历史子地图`；`跨时序`归科学层，`跨测线/同测线`归工程与方法层；写明`仿真/离线回放/真实海试`与真值基准。
 
 ## Symbols

@@ -20,7 +20,7 @@
 | **跨测线** | 工程与方法层 | 梳状扫测工程问题与跨条带回环关联 | `cross-track`（`cross-track swath overlap` / `loop closure`） | 不替代科学问题层持续关联表述 |
 | **同测线** | 方法实现层 | 单条航迹内短程连续扫测与邻接子地图拼接 | `along-track` / `same-strip` / `consecutive along-track submaps` | 不与跨测线关联混淆 |
 
-- **回环三阶段（禁跨阶段混称）**：`loop closure candidate`（检索初筛候选对）→ `candidate relative-pose measurement`（配准输出、待校验相对位姿）→ `loop closure constraint`（通过残差/一致性校验并入图的有效约束）。
+- **回环三阶段（禁跨阶段混称）**：`loop closure candidate`（检索初筛候选对）→ `candidate relative-pose measurement`（配准输出、待校验相对位姿）→ `loop closure constraint`（通过残差/一致性校验并纳入位姿图的有效约束）。
 - **地形 vs 地貌**：MBES 仅测海底高程与三维几何起伏，正文统一用**海底地形 / 局部地形起伏 / 地形特征**，避免偏地质学分类的“地貌”。
 
 ---
@@ -53,7 +53,8 @@
 | 2.5D / 3D bathymetry | 2.5D / 3D 测深 | 下视多波束得高程面（2.5D）；机械扫描或侧向得真三维点云 |
 | Bathymetric point cloud | 测深点云 | 配准与检索的几何表示，含测量噪声与非重叠区 |
 | Survey line | 测线 | 规划航迹线，子地图切分与同测线拼接依据 |
-| Bathymetric submap / Local map representation | 测深子地图 / 局部地图表示 | 沿航迹将无帧间重叠的序贯剖面累积成的可匹配局部点云与度量单元 |
+| Bathymetric submap / Local map representation | 测深子地图 / 局部地图表示 | 沿航迹将无帧间重叠的序贯剖面累积成的可匹配局部点云；正文称**子地图**，禁改称“局部子地图” |
+| Source / Target submap & point cloud | 源/目标子地图、源/目标点云 | 测深配准标准称谓（亦可按检索语境称候选历史子地图与同测线邻接子地图）；避用非领域惯用的“锚点 / 参考子地图 / 参考点云” |
 | Submap registration / Pairwise submap matching | 子地图配准 / 单对子地图匹配 | 估计两子地图间相对位姿，低重叠时易退化 |
 | Keyframe | 关键帧 | 位姿图离散位姿节点，由里程计与配准约束连接 |
 | Data association | 数据关联 | 建立当前与历史子地图/地点的对应关系，回环的前提 |
@@ -66,7 +67,8 @@
 | Difference of Normals (DoN) | 法向量差分 | 按多尺度法向差切分子地图或提取地形显著性 |
 | Terrain gradient feature / Descriptor | 地形梯度特征 / 描述子 | 面向测深高程的局部几何特征与检索编码 |
 | Bag of Words / Shape BoW (S-BoW) | 词袋 / 形状词袋 | 基于地形特征聚类、可跨测区复用的检索词典 |
-| De-mean | 去均值 | 扣除局部平均水深以消除深度基准偏置 |
+| De-mean | 去均值 | 减去/剔除子地图平均水深以消除深度基准偏置（避用“扣除”） |
+| Unstructured / Featureless seafloor | 非结构化 / 特征稀疏海底地形 | 自然海底连续高程面的领域通行描述，区别于人工结构物或可分割离散目标；禁自造“离散目标边界” |
 | Elevation / Euclidean distance | 高程 / 欧氏距离 | 海底高程量及向量/坐标空间度量 |
 | Place recognition | 地点识别 | 判断当前局部地形是否对应历史区域，输出候选对应 |
 | Navigable region | 可导航区 | **特指地形起伏丰富、具强几何区分度的回环目标区**（非“可通行区”） |
@@ -101,7 +103,7 @@
 | Re-localization / Persistent spatial representation | 重定位 / 持续空间表示 | 失锁后恢复位姿；跨时序持续维护并同步更新的空间表示 |
 | Degeneracy-aware ICP & Solution remapping | 退化感知 ICP / 解重映射 | 对 $A^\top A$ 做特征分解，仅沿良约束方向更新增量，防止无纹理/平坦区配准跑偏 |
 | Partial loop closure factor & Double-counting | 部分约束回环因子 / 重复计数 | 以良约束特征向量投影残差与协方差；前端融合先验时后端须屏蔽对应自由度防信息重复计数 |
-| Local condition number / Eigenvalue threshold ($\lambda_t$) | 局部条件数 / 特征值阈值 | 以 $\lambda_{\max}/\lambda_{\min}$ 动态判别退化方向并拒收极端退化回环（阈值具场景敏感性） |
+| Local condition number / Eigenvalue threshold ($\lambda_t$) | 局部条件数 / 特征值阈值 | 以 $\lambda_{\max}/\lambda_{\min}$ 动态判别退化方向并剔除极端退化回环（阈值具场景敏感性） |
 | Pairwise Consistency Maximization (PCM) & Maximum clique | 成对一致性最大化 / 最大团 | 不依赖里程计骨干链，在一致性图中求最大成对内部一致集筛选跨图内点（注意：成对一致 ≠ 联合一致） |
 | Odometry backbone / Anchor node | 里程计骨干链 / 锚节点 | 单机鲁棒后端依赖的可信里程计链；多机/多航次合图中编码局部系至全局系变换的节点 |
 | Quality-aware information matrix | 质量感知信息矩阵 | 按单边内点率、重叠区 MSE 与有效点数动态赋权，替代类型级统一固定协方差 |
@@ -170,7 +172,7 @@
 | Positioning RMSE / ATE / RPE | 定位 RMSE / 绝对轨迹误差 / 相对位姿误差 | 须同时交代真值基准来源 |
 | Overlapping swath registration error | 重叠条带配准误差 | 无外测真值时衡量重叠高程一致性的指标 |
 | Ablation study | 消融实验 | 逐项移除/替换关键模块量化独立贡献 |
-| 相邻子地图拼接 / 一致性校验 | adjacent submap assembly / consistency gating | 同测线邻图组合为局部参考；入图前几何残差校验 |
+| 相邻子地图拼接 / 一致性校验 | adjacent submap assembly / consistency gating | 同测线邻接子地图拼接用于配准对齐；纳入位姿图前的几何残差校验 |
 | 主动回溯 / 离散测深条带 | active revisiting / discrete bathymetric swaths | 漂移增大后返高特征区消漂；多波束条带离散覆盖形态 |
 | 条带建图 / 定高航行 / 定深航行 | swath mapping / altitude-keeping / depth-keeping | 多波束作业模式标准工程词 |
 | RMS consistency error / Large-error tail | 均方根地图自洽误差 / 大误差长尾 | 无外测真值时衡量跨航段重叠高程一致性及异质地形误差分布尾部风险的标准指标 |

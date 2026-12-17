@@ -233,6 +233,54 @@ The inline formula is $a \approx b$ or $a --- b$.
             [(f"L{line:03d}", "D4_work_log") for line in (5, 7, 9, 11)],
         )
 
+    def test_ai_rhetoric_cues_include_connectors_structure_and_code_flow(self):
+        positive = self.write(
+            "ai-positive.md",
+            "具体而言，归根结底，据此，得益于此，大致可分为两类。"
+            "其一先比较路线。其二再分析缺口。其三总结。"
+            "系统调用，系统先初始化，系统随后刷新缓存，拒收，回退至上一状态，按序执行，"
+            "获准入图、并入图、入图前、直接入图。\n",
+        )
+        rows = scan_file(positive)
+        expected = {
+            "具体而言", "归根结底", "据此", "得益于此", "大致可分为两类",
+            "其一先比较路线。其二", "系统调用", "系统先", "系统随后", "刷新缓存",
+            "拒收", "回退至", "按序执行",
+        }
+        self.assertTrue(expected.issubset({row["cue_or_trigger"] for row in rows}))
+        self.assertEqual({row["pattern_code"] for row in rows}, {"AI_prohibited_rhetoric"})
+        self.assertEqual(
+            sum(row["cue_or_trigger"] == "入图" for row in rows),
+            4,
+        )
+
+        negative = self.write(
+            "ai-negative.md",
+            "引入图优化。纳入位姿图。写入图 2。输入图像。进入图模型。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
+    def test_vague_or_drifted_terms_are_specific(self):
+        positive = self.write(
+            "terms-positive.md",
+            "局部子地图、参考子地图、参考点云、离散目标边界、独立保存、按需利用、职责解耦、串联互补。"
+            "扣除均值、扣除水深、扣除局部平均水深、扣除子地图平均水深。\n",
+        )
+        rows = scan_file(positive)
+        expected = {
+            "局部子地图", "参考子地图", "参考点云", "离散目标边界", "独立保存", "按需利用",
+            "职责解耦", "串联互补", "扣除均值", "扣除水深", "扣除局部平均水深",
+            "扣除子地图平均水深",
+        }
+        self.assertEqual({row["cue_or_trigger"] for row in rows}, expected)
+        self.assertEqual({row["pattern_code"] for row in rows}, {"Vague_or_drifted_term"})
+
+        negative = self.write(
+            "terms-negative.md",
+            "减去子地图平均水深，源点云，目标子地图。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
     def test_cli_csv_header_and_disposition(self):
         path = self.write("paper.md", "# Results\nUnfortunately, the bound changed.\n")
         out = self.root / "audit.csv"

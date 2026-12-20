@@ -10,7 +10,7 @@
 
 - **观测（observation）**：仅指**当前时刻**传感器（MBES、IMU、DVL 等）的实时输入。
 - **已存历史数据**：按实际对象统称**历史测深数据（historical bathymetric data）**、**历史子地图（historical submap）**、**已扫测地形（surveyed terrain）**或**历史地形信息（historical terrain information）**；探测动作称**扫测 / 连续扫测 / 重复扫测**。
-- **禁止泛化**：禁用“历史观测 / 历史测深观测 / 观测组织 / 观测复用 / 跨测线观测”；允许保留固定物理/控制术语`局部地形可观测性（observability）`、`声呐观测尺度`、`物理观测结构`。
+- **禁止泛化**：禁用“历史观测 / 历史测深观测 / 观测组织 / 观测复用 / 跨测线观测”；允许保留固定物理/控制术语`局部地形可观测性（observability，仅用于严格对应状态空间能观性或 Fisher 信息矩阵语义处；一般梯度结构判别宜用“局部地形几何约束评估”）`、`声呐观测尺度`、`物理观测结构`。
 
 ### 1.2 抽象层级分工与物理对象辨析
 
@@ -61,7 +61,8 @@
 | Terrain matching | 地形匹配 | 基于海底高程几何的匹配，BSLAM 回环主要来源 |
 | Matching suitability | 匹配适宜性 | 局部地形可区分度，决定配准可信度 |
 | Overlap ratio / Inlier ratio | 重叠率 / 内点率 | 共视覆盖比例与正确对应点占比；过低致匹配失效 |
-| Coarse / Fine registration | 粗配准 / 精配准 | 先估大范围初值，再执行局部精对齐 |
+| Coarse / Fine matching (or registration) | 粗匹配 / 精匹配（或粗配准 / 精配准） | 先估大范围初值，再执行局部精对齐；若全篇按测深 SLAM 习惯统一用“匹配”则保持一致，“粗匹配”为方法层主词，“规则水深栅格互相关”等为具体实现方案 |
+| Candidate retrieval | 候选检索 / 检索候选 | 依据地形特征相似度检索跨测线候选历史子地图；避用信息检索/计算机词“召回 / 提名” |
 | Point-to-point / Point-to-plane ICP | 点到点 / 点到面 ICP | 经典点云配准；点到面法通常更抗测深噪声 |
 | Probabilistic registration / GMM | 概率配准 / 高斯混合模型 | 以概率分布建模点云并量化配准不确定度 |
 | Difference of Normals (DoN) | 法向量差分 | 按多尺度法向差切分子地图或提取地形显著性 |
@@ -104,6 +105,7 @@
 | Degeneracy-aware ICP & Solution remapping | 退化感知 ICP / 解重映射 | 对 $A^\top A$ 做特征分解，仅沿良约束方向更新增量，防止无纹理/平坦区配准跑偏 |
 | Partial loop closure factor & Double-counting | 部分约束回环因子 / 重复计数 | 以良约束特征向量投影残差与协方差；前端融合先验时后端须屏蔽对应自由度防信息重复计数 |
 | Local condition number / Eigenvalue threshold ($\lambda_t$) | 局部条件数 / 特征值阈值 | 以 $\lambda_{\max}/\lambda_{\min}$ 动态判别退化方向并剔除极端退化回环（阈值具场景敏感性） |
+| Terrain Fisher Information / Geometric constraint assessment | 地形 Fisher 信息矩阵 / 局部地形几何约束评估 | 水平高程梯度结构矩阵在等方差测深噪声下与水平位置地形 Fisher 信息矩阵成比例；高层叙事统一用“局部地形几何约束评估”，不以“几何退化检测”等质检分支词充当主概念 |
 | Pairwise Consistency Maximization (PCM) & Maximum clique | 成对一致性最大化 / 最大团 | 不依赖里程计骨干链，在一致性图中求最大成对内部一致集筛选跨图内点（注意：成对一致 ≠ 联合一致） |
 | Odometry backbone / Anchor node | 里程计骨干链 / 锚节点 | 单机鲁棒后端依赖的可信里程计链；多机/多航次合图中编码局部系至全局系变换的节点 |
 | Quality-aware information matrix | 质量感知信息矩阵 | 按单边内点率、重叠区 MSE 与有效点数动态赋权，替代类型级统一固定协方差 |
@@ -172,7 +174,7 @@
 | Positioning RMSE / ATE / RPE | 定位 RMSE / 绝对轨迹误差 / 相对位姿误差 | 须同时交代真值基准来源 |
 | Overlapping swath registration error | 重叠条带配准误差 | 无外测真值时衡量重叠高程一致性的指标 |
 | Ablation study | 消融实验 | 逐项移除/替换关键模块量化独立贡献 |
-| 相邻子地图拼接 / 一致性校验 | adjacent submap assembly / consistency gating | 同测线邻接子地图拼接用于配准对齐；纳入位姿图前的几何残差校验 |
+| 相邻子地图拼接 / 回环一致性检验 | adjacent submap assembly / loop closure consistency verification | 同测线邻接子地图拼接用于补充有效重叠；纳入位姿图前基于匹配评分与先验协方差马氏距离的统计检验（`gating / 门限 / 门控` 仅作底层工程词，不作学术层主名） |
 | 主动回溯 / 离散测深条带 | active revisiting / discrete bathymetric swaths | 漂移增大后返高特征区消漂；多波束条带离散覆盖形态 |
 | 条带建图 / 定高航行 / 定深航行 | swath mapping / altitude-keeping / depth-keeping | 多波束作业模式标准工程词 |
 | RMS consistency error / Large-error tail | 均方根地图自洽误差 / 大误差长尾 | 无外测真值时衡量跨航段重叠高程一致性及异质地形误差分布尾部风险的标准指标 |

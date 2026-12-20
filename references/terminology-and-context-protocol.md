@@ -53,7 +53,7 @@ _Avoid_: 内部过渡标签、经典算法专名混用、尺度词撞车。
 ## Relationships
 ```text
 submap & DR prior → retrieval → local reference & registration → candidate measurement
-  → consistency gating → loop closure constraint → pose graph optimization & map update
+  → consistency verification → loop closure constraint → pose graph optimization & map update
 ```
 ````
 
@@ -62,3 +62,4 @@ submap & DR prior → retrieval → local reference & registration → candidate
 1. **即时写回**：作者纠正单篇术语后，立刻更新本项目 `CONTEXT.md` 定义与 `_Avoid_`。
 2. **只改活跃文档**：仅统一本次涉及的活跃文档（手稿、大纲、图表），**不顺手改历史归档、旧快照或实验日志**。
 3. **公私分流**：私有内容留项目 `CONTEXT.md`；通用术语经脱敏按 [evolution-log.md](evolution-log.md) 写入内置词表。
+4. **中英分流显式锁定**：当中英文行业惯用词存在语感不对称时，不强行逐字死译，而在项目 `CONTEXT.md` 中明文锁定双向固定映射，并确保单语正文内不混切变体。

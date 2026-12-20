@@ -260,6 +260,49 @@ The inline formula is $a \approx b$ or $a --- b$.
         )
         self.assertEqual(scan_file(negative), [])
 
+    def test_evo_013_parenthetical_cues_preserve_standard_abbreviations(self):
+        positive = self.write(
+            "evo-013-positive.md",
+            "（待绘制）(待绘制)（最高降低 40%）（最高提升 20%）"
+            "（最高减少 8%）（最高改善 5%）。\n",
+        )
+        self.assertEqual(
+            [row["cue_or_trigger"] for row in scan_file(positive)],
+            [
+                "（待绘制）", "(待绘制)", "（最高降低 40%）", "（最高提升 20%）",
+                "（最高减少 8%）", "（最高改善 5%）",
+            ],
+        )
+
+        negative = self.write(
+            "evo-013-negative.md",
+            "自主水下航行器（AUV）也可写作 (AUV)。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
+    def test_evo_014_and_evo_017_ai_rhetoric_cues_and_symbol_guard(self):
+        positive = self.write(
+            "evo-014-positive.md",
+            "对于情形 2 与情形 3，方作为起点，另须检验介入步数。\n\n"
+            "系统完成收敛。记阈值 A 与阈值 B 分别为 τ1 与 τ2。\n\n"
+            "实际作业中多采用该方案，主流手段包括粗配准；这是一种新思路，"
+            "具体指标包括误差和耗时。\n",
+        )
+        self.assertEqual(
+            [row["cue_or_trigger"] for row in scan_file(positive)],
+            [
+                "对于情形 2 与情形 3", "方作为", "另须检验", "介入步数",
+                "记阈值 A 与阈值 B 分别为", "实际作业中多采用", "主流手段",
+                "新思路", "具体指标包括",
+            ],
+        )
+
+        negative = self.write(
+            "evo-014-negative.md",
+            "由式（1）可知，其中，记阈值分别为 τ1 与 τ2；另有自主水下航行器（AUV）。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
     def test_vague_or_drifted_terms_are_specific(self):
         positive = self.write(
             "terms-positive.md",
@@ -278,6 +321,28 @@ The inline formula is $a \approx b$ or $a --- b$.
         negative = self.write(
             "terms-negative.md",
             "减去子地图平均水深，源点云，目标子地图。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
+    def test_evo_014_and_evo_016_drifted_terms_keep_false_positive_guards(self):
+        positive = self.write(
+            "evo-016-positive.md",
+            "消漂、补盲、抑偏、反升、补强、漏并、有效格、原地精配准、硬上限、压低、压至、"
+            "约束成环。标量匹配分、最优场景、地形签名、候选召回、召回候选、检索召回、"
+            "候选提名、提名候选、成员归并得分。\n",
+        )
+        self.assertEqual(
+            {row["cue_or_trigger"] for row in scan_file(positive)},
+            {
+                "消漂", "补盲", "抑偏", "反升", "补强", "漏并", "有效格", "原地精配准",
+                "硬上限", "压低", "压至", "成环", "标量匹配分", "最优场景", "地形签名",
+                "候选召回", "召回候选", "检索召回", "候选提名", "提名候选", "归并",
+            },
+        )
+
+        negative = self.write(
+            "evo-016-negative.md",
+            "召回率、形成环路、构成环路、形成闭环与归并排序。\n",
         )
         self.assertEqual(scan_file(negative), [])
 

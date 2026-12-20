@@ -47,7 +47,7 @@ Trigger on user corrections, AI-tone flags, term clarifications, or "update to s
 
 | File | Scope |
 | --- | --- |
-| `references/press-conference-and-prose.md` | 12 press-conference rules, 7-step fallback, 6 defensive-writing rules, zero-redundancy, 4-beat rhythm, AI bans, citation honesty. |
+| `references/press-conference-and-prose.md` | 12 press-conference rules, 7-step fallback, 7 defensive-writing rules, zero-redundancy, 4-beat rhythm, AI bans, citation honesty. |
 | `references/auv-robotics-guardrails.md` | 7-boundary evidence firewall, term-layer/subject isolation, true-target rules, dual-version gate, 6 empirical checks. |
 | `references/triage-and-regression.md` | `D1–D8 / K1–K4`, 3-question test, `A–E` repetition repair, 3-step self-check, 8-check regression. |
 | `references/terminology-auv-slam.md` | Bathymetric SLAM, underwater navigation, sensor/metric terms, strict scope of "observation", English patterns. |

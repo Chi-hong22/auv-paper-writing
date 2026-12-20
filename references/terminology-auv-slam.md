@@ -99,12 +99,16 @@
 | Particle filter (PF) / RBPF / PF-Backend | 粒子滤波 / 粒子滤波后端 | 以粒子承载多假设轨迹或历史回环信念，结合图优化更新 |
 | Loop closure solidification | 回环固化 | 合并已确认回环以控制粒子数与存储开销 |
 | Weight voting | 权重投票 | 多条候选回环几何互印证后联合修正轨迹 |
-| Switchable constraints / DCS / GNC-TLS | 可切换约束 / 动态协方差缩放 / 渐进非凸截断最小二乘 | 后端抑制外点回环的三类经典鲁棒机制 |
+| Switchable constraints / DCS / GNC-TLS | 可切换约束 / 动态协方差缩放 / 渐进非凸截断最小二乘 | 后端抑制外点回环的三类经典鲁棒机制（常规鲁棒核仅依残差大小降权、无方向性，大漂移真回环下易误降权，不替代前端质量把关） |
 | Fréchet / Mahalanobis distance | 弗雷歇距离 / 马氏距离 | 分别度量轨迹顺序相似性与计入协方差的归一化残差 |
 | Chi-square test / Information matrix | 卡方检验 / 信息矩阵 | 残差置信椭球外点门限检验及协方差逆权重矩阵 |
 | Re-localization / Persistent spatial representation | 重定位 / 持续空间表示 | 失锁后恢复位姿；跨时序持续维护并同步更新的空间表示 |
 | Degeneracy-aware ICP & Solution remapping | 退化感知 ICP / 解重映射 | 对 $A^\top A$ 做特征分解，仅沿良约束方向更新增量，防止无纹理/平坦区配准跑偏 |
-| Partial loop closure factor & Double-counting | 部分约束回环因子 / 重复计数 | 以良约束特征向量投影残差与协方差；前端融合先验时后端须屏蔽对应自由度防信息重复计数 |
+| Partial loop closure factor & Double-counting / Over-counting | 部分约束回环因子 / 重复计数 | 以良约束特征向量投影残差与协方差；须防前端先验重复计数（double-counting）及同一重叠地形跨帧/跨层级重复连边引发的观测似然重复连乘（over-counting） |
+| Gauge freedom / Gauge fixation | 规范自由度 / 规范固定 | 仅指固定单一起始位姿以消除全局刚体漂移自由度；严禁偷换为整段历史测线硬锁定 |
+| State freezing / Hard anchoring | 状态冻结 / 硬锚定 | 优化中强制固定选定历史节点位姿不更新（区别于仅消全局刚体自由度的规范固定） |
+| Unary prior / Soft anchoring | 一元软先验 / 软锚定 | 向历史节点施加一元先验信息矩阵（$\Lambda_i$）或协方差约束以限制其在后续优化中被拉偏；不用弹簧“刚度梯度”等教学比喻充当正式变量 |
+| Marginalization / Schur complement prior | 边缘化 / 舒尔补先验 | 经舒尔补消元将历史状态压缩为保留边界变量的先验因子，维持概率条件化一致性 |
 | Local condition number / Eigenvalue threshold ($\lambda_t$) | 局部条件数 / 特征值阈值 | 以 $\lambda_{\max}/\lambda_{\min}$ 动态判别退化方向并剔除极端退化回环（阈值具场景敏感性） |
 | Terrain Fisher Information / Geometric constraint assessment | 地形 Fisher 信息矩阵 / 局部地形几何约束评估 | 水平高程梯度结构矩阵在等方差测深噪声下与水平位置地形 Fisher 信息矩阵成比例；高层叙事统一用“局部地形几何约束评估”，不以“几何退化检测”等质检分支词充当主概念 |
 | Pairwise Consistency Maximization (PCM) & Maximum clique | 成对一致性最大化 / 最大团 | 不依赖里程计骨干链，在一致性图中求最大成对内部一致集筛选跨图内点（注意：成对一致 ≠ 联合一致） |

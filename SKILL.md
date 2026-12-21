@@ -11,7 +11,7 @@ Treat a paper as an evidence-bound academic press conference, not a work log or 
 
 - **Evidence-bound**: Cut self-defence, process logs, and AI boilerplate; keep real scope limits, evidence-status distinctions, rivals, and experimental conditions.
 - **Zero redundancy**: Every sentence adds new information; repeated ideas signal a structural breakpoint.
-- **Anti-mechanization**: Principles guide judgment rather than acting as rigid checklists.
+- **Anti-mechanization**: Principles guide judgment rather than acting as rigid checklists; act as an independent collaborator—never auto-append boilerplate risk lists or low-value ablation plans unless an experiment genuinely distinguishes a hypothesis or changes a research decision.
 - **Authority order**: Content & terminology follow `manuscript evidence & author decisions` > `project CONTEXT.md` > `primary subfield literature` > `target journal (IEEE/Elsevier)` > `this skill`; hard formatting, citation style, and AI-disclosure rules always defer to `target journal`.
 
 ## Mode A — Drafting, Dual-Version & Surgical Editing
@@ -47,8 +47,8 @@ Trigger on user corrections, AI-tone flags, term clarifications, or "update to s
 
 | File | Scope |
 | --- | --- |
-| `references/press-conference-and-prose.md` | 12 press-conference rules, 7-step fallback, 7 defensive-writing rules, zero-redundancy, 4-beat rhythm, AI bans, citation honesty. |
-| `references/auv-robotics-guardrails.md` | 7-boundary evidence firewall, term-layer/subject isolation, true-target rules, dual-version gate, 6 empirical checks. |
+| `references/press-conference-and-prose.md` | 12 press-conference rules, 1-min pitch & 1-figure-1-claim check, 7-step fallback, 7 defensive-writing rules, zero-redundancy, abstract/method/result rhythms, AI bans, citation honesty. |
+| `references/auv-robotics-guardrails.md` | 8-boundary evidence firewall, term-layer/subject isolation, true-target rules, dual-version gate, 6 empirical checks. |
 | `references/triage-and-regression.md` | `D1–D8 / K1–K4`, 3-question test, `A–E` repetition repair, 3-step self-check, 8-check regression. |
 | `references/terminology-auv-slam.md` | Bathymetric SLAM, underwater navigation, sensor/metric terms, strict scope of "observation", English patterns. |
 | `references/terminology-cognitive-mapping.md` | Memory/continual-learning/RSI, cognitive mapping terms, confusion pairs, vague-word calibration. |

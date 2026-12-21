@@ -10,7 +10,7 @@
 
 ## Core Guardrails
 
-* **Evidence firewall**: Never conflate simulation, offline replay, tank/lake tests, and sea trials; proof-of-concept vs. onboard real-time deployment; localization accuracy vs. map consistency; place-recognition candidates vs. verified loop-closure constraints.
+* **Evidence firewall**: Never conflate simulation, offline replay, tank/lake tests, and sea trials; proof-of-concept vs. onboard real-time deployment; localization accuracy vs. map consistency; place-recognition candidates vs. verified loop-closure constraints; proxy/auxiliary metrics vs. final task gain over strong simple baselines.
 * **Terminology & math integrity**: Separate mission terms (`cross-track` / `along-track`) from scientific terms (`over time` / `across sequential survey passes`); restrict `observation` to current sensor input; never silently alter equations, symbols, units, coordinate frames, values, or citations.
 
 ---

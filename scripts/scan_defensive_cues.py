@@ -155,17 +155,27 @@ CUE_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
             r"(?:^|(?<=[。！？；\n]))记[^。！？；\n]{1,30}分别为"
         ),
         re.compile(r"实际作业中多采用|主流手段|新思路|具体指标包括"),
+        re.compile(r"有效支撑了|几何保真度|为后续[^。！？；\n]{0,12}?提供了基础"),
     ),
     "Vague_or_drifted_term": (
         re.compile(
             r"(?:历史测深观测|历史观测|观测组织|观测复用|跨测线观测|"
             r"高质量认知建图|使地图更智能|大幅提升鲁棒性|显著增强智能|"
-            r"局部子地图|参考子地图|参考点云|离散目标边界|独立保存|按需利用|职责解耦|串联互补|"
+            r"局部子地图|参考子地图|条带子地图|参考点云|离散目标边界|独立保存|按需利用|职责解耦|串联互补|"
             r"消漂|补盲|抑偏|反升|补强|漏并|有效格|原地精配准|硬上限|压低|压至|"
             r"(?<![形构组])成环(?!路)|"
             r"标量匹配分|最优场景|地形签名|候选召回|召回候选|检索召回|候选提名|提名候选|"
             r"归并(?!排序)|"
             r"扣除(?:局部|子地图)?(?:平均)?(?:水深|均值))"
+        ),
+        re.compile(
+            r"\b(?:point-cloud\s+registration|terrain\s+registration|relative-pose|"
+            r"root-mean-square\s+error|dead-reckoning|sea-trial|inter-ping|ping-indexed|"
+            r"per-ping|query\s+submaps?|edge\s+overlap|occupied-grid|flat\s+seafloor|"
+            r"slope\s+toe|active\s+backtracking|demeaned|replay\s+experiments?|"
+            r"zero-direct-overlap|uniform\s+fixed\s+diagonal\s+covariance|"
+            r"trajectory\s+localization\s+RMSE)\b",
+            re.IGNORECASE,
         ),
     ),
 }

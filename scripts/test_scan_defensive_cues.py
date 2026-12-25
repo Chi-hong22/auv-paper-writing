@@ -260,6 +260,26 @@ The inline formula is $a \approx b$ or $a --- b$.
         )
         self.assertEqual(scan_file(negative), [])
 
+    def test_evo_026_empty_elevation_phrases_are_flagged(self):
+        positive = self.write(
+            "evo-026-positive.md",
+            "该方法有效支撑了水深插值。几何保真度达到预期。"
+            "该结果为后续匹配提供了基础。\n",
+        )
+        rows = scan_file(positive)
+        self.assertEqual(
+            {row["cue_or_trigger"] for row in rows},
+            {"有效支撑了", "几何保真度", "为后续匹配提供了基础"},
+        )
+        self.assertEqual({row["pattern_code"] for row in rows}, {"AI_prohibited_rhetoric"})
+
+    def test_strip_submap_term_is_flagged(self):
+        positive = self.write("strip-submap-positive.md", "条带子地图用于局部配准。\n")
+        self.assertEqual(
+            [(row["pattern_code"], row["cue_or_trigger"]) for row in scan_file(positive)],
+            [("Vague_or_drifted_term", "条带子地图")],
+        )
+
     def test_evo_013_parenthetical_cues_preserve_standard_abbreviations(self):
         positive = self.write(
             "evo-013-positive.md",
@@ -321,6 +341,34 @@ The inline formula is $a \approx b$ or $a --- b$.
         negative = self.write(
             "terms-negative.md",
             "减去子地图平均水深，源点云，目标子地图。\n",
+        )
+        self.assertEqual(scan_file(negative), [])
+
+    def test_avoided_english_terms_are_case_insensitive_and_specific(self):
+        terms = (
+            "point-cloud registration", "terrain registration", "relative-pose",
+            "root-mean-square error", "dead-reckoning", "sea-trial", "inter-ping",
+            "ping-indexed", "per-ping", "query submaps", "edge overlap", "occupied-grid",
+            "flat seafloor", "slope toe", "active backtracking", "demeaned",
+            "replay experiments", "zero-direct-overlap", "uniform fixed diagonal covariance",
+            "trajectory localization RMSE",
+        )
+        positive = self.write(
+            "avoided-english-terms-positive.md",
+            "; ".join(terms) + "\n" + "; ".join(term.title() for term in terms) + "\n",
+        )
+        rows = scan_file(positive)
+        expected = set(terms) | {term.title() for term in terms}
+        self.assertEqual({row["cue_or_trigger"] for row in rows}, expected)
+        self.assertEqual({row["pattern_code"] for row in rows}, {"Vague_or_drifted_term"})
+
+        negative = self.write(
+            "avoided-english-terms-negative.md",
+            "point cloud registration; submap registration; relative pose; "
+            "root mean square error; dead reckoning; sea trial datasets; field datasets; "
+            "overlap between consecutive pings; zero mean; 2D occupancy grid; flat terrain; "
+            "flat seabed; cross-track; cross-correlation; self-overlap; "
+            "fixed diagonal covariance; actively revisiting.\n",
         )
         self.assertEqual(scan_file(negative), [])
 

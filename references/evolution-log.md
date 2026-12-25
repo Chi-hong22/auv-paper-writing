@@ -22,7 +22,7 @@
 
 ## 三、已升格核心基线索引（不占活跃 20 条名额）
 
-以下 25 条实战教训已沉淀并升格至核心参考文档，此处仅留索引以便查重，详细规则与正反例以对应主文档为准：
+以下 29 条实战教训已沉淀并升格至核心参考文档，此处仅留索引以便查重，详细规则与正反例以对应主文档为准：
 
 | ID | 主题 | 已升格去向 | 核心防错要点 |
 | :--- | :--- | :--- | :--- |
@@ -51,7 +51,11 @@
 | `EVO-023` | 隔离废弃探索草稿与清扫网页角标残留 | `terminology-and-context-protocol.md`（第四节）、`triage-and-regression.md`（第四节） | 已被证伪的探索期 AI 草稿与伪代码立即标废隔离防回流；终稿回归显式清扫网页复制残留的粘连数字角标 |
 | `EVO-024` | 方法节直觉先行、一分钟口述与一图一命题 | `press-conference-and-prose.md`（第一、四、五节）、`triage-and-regression.md`（第三节） | 方法节先讲物理/工程直觉与存在理由再给公式，禁为普通操作硬套宏大理论壳；每幅图表聚焦单一认知任务；收稿前过一分钟口述主线检验 |
 | `EVO-025` | 最终任务收益检验、新接手者自检与防盲目消融 | `SKILL.md`、`auv-robotics-guardrails.md`（第一、五节）、`press-conference-and-prose.md`（第四节）、`triage-and-regression.md`（第五节） | 过程/代理指标不等于最终任务收益，须交代相对强简单基线的净增益；问题决定方法并以新接手者视角自检；克制自动派活，尊重海洋工程传统不盲目堆砌消融 |
+| `EVO-026` | 去外部模型升华空话、论辩腔与同类全稿通扫 | `press-conference-and-prose.md`（第五节）、`triage-and-regression.md`（第四节）、`terminology-auv-slam.md`（2.2 节） | 禁抽象“XX性”双联名、空转尾句（有效支撑了/提供了基础/几何保真度）、论辩起手式与生造复合词（条带子地图）；被指一处立即通扫全稿同类表达交作者拍板 |
+| `EVO-027` | 插图标签与正文图引双向对齐及禁词全稿回扫 | `triage-and-regression.md`（第四节）、`terminology-and-context-protocol.md`（第四节） | 图面可见标签 ↔ 图注 ↔ 正文图引严格对应，图引不挂图面未画辅助条件句尾；新增禁用词立即回扫其余章节、旧图注与图源文本 |
+| `EVO-028` | 英文词义与顶刊语料双核、控连字符与防二次造词 | `auv-robotics-guardrails.md`（第二节）、`press-conference-and-prose.md`（第三节）、`terminology-auv-slam.md`（1.2、2.2、2.8 节） | 英文核心短语与拟替换词均须经顶刊语料与词义双核（`relative`/`interval`/`zero mean`）；清理顶刊主流无连字符词，无固定复合词时用简洁自然短语，严防替换词二次造词 |
+| `EVO-029` | 外场数据实验口径、正文去超参值与多稿源同轮同步 | `auv-robotics-guardrails.md`（第一节）、`press-conference-and-prose.md`（第三节）、`terminology-auv-slam.md`（2.7、2.8 节）、`terminology-and-context-protocol.md`（第四节）、`triage-and-regression.md`（第四节） | 真实外场数据离线序贯验证高层统一写 `experiments on sea trial datasets` / `field datasets`（禁仿真/`Replay experiments`/`sea-trial`/`on sea trials`）；正文不散落算法内部超参数值（保留 `$3\sigma$` 与评估/数据规格）；锁词后同轮同步双语多稿源与图源并重编 PDF |
 
 ## 四、增量演化区（活跃上限 20 条）
 
-> 当前活跃区已清空（`0 / 20`）。新教训须先与上表查重合并；确属新类且通过脱敏校验后，自 `EVO-026` 起按第二节标准模板追加。逼近 20 条上限时，将高频稳定规则升格至主参考文档并降级为上表索引。
+> 当前活跃区已清空（`0 / 20`）。新教训须先与上表查重合并；确属新类且通过脱敏校验后，自 `EVO-030` 起按第二节标准模板追加。逼近 20 条上限时，将高频稳定规则升格至主参考文档并降级为上表索引。
